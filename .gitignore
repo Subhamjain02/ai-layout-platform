@@ -1,0 +1,41 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+
+# Maven
+.mvn/timing.properties
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Test output
+coverage/
+
+# Terraform / local infrastructure if added later
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Kubernetes local secrets
+k8s/**/secret*.yaml
