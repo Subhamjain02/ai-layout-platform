@@ -45,9 +45,12 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public AuthResult login(
-            @Valid @RequestBody LoginRequest request) {
-        return authService.login(request);
+    public AuthResponse login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletResponse response) {
+        AuthResult result = authService.login(request);
+        addRefreshCookie(response, result.refreshToken());
+        return result.authResponse();
     }
 
     @PostMapping("/refresh")

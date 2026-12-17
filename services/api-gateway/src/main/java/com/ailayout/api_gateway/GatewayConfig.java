@@ -32,5 +32,14 @@ public class GatewayConfig {
                 .before(BeforeFilterFunctions.uri(URI.create("http://localhost:8080")))
                 .build();
     }
-}
 
+    @Bean
+    public RouterFunction<ServerResponse> assetServiceRoute() {
+        return GatewayRouterFunctions.route("asset-service")
+                .route(RequestPredicates.path("/api/v1/assets/**")
+                        .or(RequestPredicates.path("/api/v1/assets")),
+                        HandlerFunctions.http())
+                .before(BeforeFilterFunctions.uri(URI.create("http://localhost:8082")))
+                .build();
+    }
+}

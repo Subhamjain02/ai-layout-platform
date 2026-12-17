@@ -15,6 +15,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 
 @WebMvcTest(ProjectController.class)
 class ProjectControllerTest {
@@ -53,6 +54,7 @@ class ProjectControllerTest {
                                 "canvasJson": "{\\"objects\\":[]}"
                             }
                             """)
+                        .with(jwt().jwt(jwt -> jwt.subject(ownerId.toString())))
         )
         .andExpect(status().isCreated());
     }
@@ -69,6 +71,7 @@ class ProjectControllerTest {
                                 "canvasJson": "{\\"objects\\":[]}"
                             }
                             """)
+                        .with(jwt().jwt(jwt -> jwt.subject(UUID.randomUUID().toString())))
         )
         .andExpect(status().isBadRequest());
     }

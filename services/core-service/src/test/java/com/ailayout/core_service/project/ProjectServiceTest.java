@@ -20,11 +20,14 @@ class ProjectServiceTest {
     @Mock
     private ProjectRepository projectRepository;
 
+    @Mock
+    private ProjectVersionRepository projectVersionRepository;
+
     private ProjectService projectService;
 
     @BeforeEach
     void setUp() {
-        projectService = new ProjectService(projectRepository);
+        projectService = new ProjectService(projectRepository, projectVersionRepository);
     }
 
     @Test
@@ -40,6 +43,7 @@ class ProjectServiceTest {
 
         when(projectRepository.save(any(Project.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
+        when(projectVersionRepository.countByProjectId(any())).thenReturn(0L);
 
         ProjectResponse response =
                 projectService.createProject(request, ownerId);

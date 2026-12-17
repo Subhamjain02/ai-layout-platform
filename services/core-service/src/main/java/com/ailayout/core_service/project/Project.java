@@ -10,9 +10,16 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "projects", schema = "core")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Project {
     
     @Id
@@ -34,63 +41,12 @@ public class Project {
     @Column(name = "updated_at", nullable=false)
     private OffsetDateTime updatedAt;
 
-    public Project() {
-    }
-
     public Project(UUID id, UUID ownerId, String name, String canvasJson, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
         this.ownerId = ownerId;
         this.name = name;
         this.canvasJson = canvasJson;
         this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public UUID getOwnerId() {
-        return ownerId;
-    }
-
-    public void setOwnerId(UUID ownerId) {
-        this.ownerId = ownerId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getCanvasJson() {
-        return canvasJson;
-    }
-
-    public void setCanvasJson(String canvasJson) {
-        this.canvasJson = canvasJson;
-    }
-
-    public OffsetDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(OffsetDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public OffsetDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
 
